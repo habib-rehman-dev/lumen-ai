@@ -135,6 +135,31 @@ uv run alembic upgrade head
 uv run fastapi dev
 ```
 
+## API deployment
+
+When deploying the API from `apps/api`, use Python 3.12 and configure all required
+environment variables in the hosting platform. Do not upload or commit `apps/api/.env`.
+
+Build command:
+
+```bash
+pip install uv
+python -m uv export --frozen --no-dev --no-hashes --no-emit-project -o requirements.txt
+pip install -r requirements.txt
+```
+
+Start command:
+
+```bash
+uvicorn src.main:app --host 0.0.0.0 --port $PORT
+```
+
+Before the first deployment, run database migrations from `apps/api`:
+
+```bash
+uv run alembic upgrade head
+```
+
 ## Project layout
 
 ```text
