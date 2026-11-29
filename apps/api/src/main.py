@@ -1,4 +1,3 @@
-import asyncio
 import logging
 import uuid
 from contextlib import asynccontextmanager
@@ -17,7 +16,6 @@ from src.core.security import CurrentUserId
 from src.documents.router import router as documents_router
 from src.documents.service import resolve_searchable_ids
 from src.rag.retrieve import retrieve
-from src.rag.store import get_embed_model  # add to imports
 from src.users.router import router as users_router
 
 settings = get_settings()
@@ -27,9 +25,6 @@ Dependency = Depends(get_db)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Load heavy things ONCE at startup, not on the first user request
-    await asyncio.to_thread(get_embed_model)
-
     yield
     await engine.dispose()
 
