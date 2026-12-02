@@ -37,7 +37,7 @@ def get_vector_store() -> PGVectorStore:
         database=settings.supabase_db_name,
         user=settings.supabase_db_user,
         password=settings.supabase_db_password,
-        table_name=TABLE_NAME,
+        table_name=TABLE_NAME, 
         schema_name="public",
         embed_dim=2048,  # Replace with your actual model dimensions
         use_jsonb=True,
