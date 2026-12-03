@@ -44,7 +44,7 @@ class Settings(BaseSettings):
 
     # Chunks scoring below this are treated as "not relevant" (0 to 1, cosine).
     # 0.35 is a starting guess for bge-small; we tune it with real documents.
-    retrieval_min_score: float = 0.35
+    retrieval_min_score: float = 0.15
 
     # Check the current model name in the Groq console; names change over time
     groq_model: str = "qwen/qwen3.8-27b"
@@ -59,6 +59,9 @@ class Settings(BaseSettings):
 
     # Maximum number of characters allowed in a question
     MAX_QUESTION_CHARS: int = 8000
+
+    OPENROUTER_API_KEY: str 
+
 
     @model_validator(mode="after")
     def validate_storage_backend(self) -> "Settings":
