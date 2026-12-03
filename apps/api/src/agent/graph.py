@@ -6,6 +6,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from src.agent.llm import get_llm, get_rewrite_llm
 from src.agent.prompt import REWRITE_PROMPT, build_generate_messages
+# from src.agent.prompt import REWRITE_PROMPT
 from src.rag.retrieve import retrieve
 
 log = logging.getLogger(__name__)
@@ -119,14 +120,15 @@ def get_graph():
         },
     )
     g.add_edge("rewrite_query", "retrieve")
-    g.add_conditional_edges(
-        "retrieve",
-        route_after_retrieve,
-        {
-            "generate": "generate",
-            "not_found": "not_found",
-        },
-    )
+    # g.add_conditional_edges(
+    #     "retrieve",
+    #     route_after_retrieve,
+    #     {
+    #         "generate": "generate",
+    #         "not_found": "not_found",
+    #     },
+    # )
+    g.add_edge("retrieve", "generate")
     for end_node in ("generate", "no_documents", "not_found"):
         g.add_edge(end_node, END)
     return g.compile()
