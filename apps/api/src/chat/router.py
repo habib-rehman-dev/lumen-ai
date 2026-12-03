@@ -41,6 +41,7 @@ async def chat(
         else await owned_document_ids(db, user_id, body.document_ids)
     )
 
+
     # 1) Existing chat (ownership checked) or a new one titled from the question
     if body.session_id:
         session = await get_owned_session(db, user_id, body.session_id)

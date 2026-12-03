@@ -40,6 +40,8 @@ async def event_stream(*, session_id: uuid.UUID, inputs: dict) -> AsyncIterator[
     parts: list[str] = []
     chunks: list[RetrievedChunk] = []
 
+    print(f"Starting event stream: session_id={session_id}, message_id={message_id}, text_id={text_id}, inputs={inputs}")
+
     yield sse({"type": "start", "messageId": message_id})
     yield sse({"type": "data-session", "data": {"id": str(session_id)}})
     yield sse({"type": "text-start", "id": text_id})
