@@ -53,7 +53,7 @@ class Settings(BaseSettings):
 
     # Small, fast model used only to rewrite follow-up questions.
     # Verify the current name in the Groq console.
-    groq_rewrite_model: str = "llama-3.1-8b-instant"
+    groq_rewrite_model: str = "openai/gpt-oss-20b"
 
     internal_api_key: str
 
