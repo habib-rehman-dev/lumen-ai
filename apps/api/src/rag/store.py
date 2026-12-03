@@ -22,7 +22,6 @@ def get_embed_model() -> OpenAIEmbedding:
         api_base="https://openrouter.ai/api/v1",
     )
 
-
 @lru_cache
 def get_vector_store() -> PGVectorStore:
     """Connects LlamaIndex to Supabase PostgreSQL."""
@@ -33,15 +32,11 @@ def get_vector_store() -> PGVectorStore:
         database=settings.supabase_db_name,
         user=settings.supabase_db_user,
         password=settings.supabase_db_password,
-        table_name=TABLE_NAME,
+        table_name=TABLE_NAME, 
         schema_name="public",
-        embed_dim=2048,  # Replace with your actual model dimensions
+        embed_dim=2048,
         use_jsonb=True,
-        hnsw_kwargs={
-            "hnsw_dist_method": "vector_cosine_ops",
-            "hnsw_m": 16,
-            "hnsw_ef_construction": 64,
-        },
+        # Delete the entire hnsw_kwargs below! Don't use it.
     )
 
 from sqlalchemy.exc import ProgrammingError
