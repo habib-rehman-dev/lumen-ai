@@ -1,6 +1,6 @@
 from functools import lru_cache
 import os
-from llama_index.embeddings.huggingface import HuggingFaceEmbedding
+# from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
 from src.core.config import get_settings
 from llama_index.embeddings.openai import OpenAIEmbedding
