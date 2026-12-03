@@ -44,10 +44,17 @@ def get_vector_store() -> PGVectorStore:
         },
     )
 
+from sqlalchemy.exc import ProgrammingError
 
 def delete_document_vectors(document_id: str) -> None:
     """Delete all chunks belonging to a source document."""
     print(f"Deleting vectors for document {document_id}")
-    # vectore_store = get_vector_store()
-    # vectore_store.delete
-    get_vector_store().delete(document_id)
+    try:
+        get_vector_store().delete(document_id)
+    except ProgrammingError as e:
+        # Catch table not found error and ignore it
+        # This happens when the table hasn't been created yet (e.g., first upload)
+        if "does not exist" in str(e).lower() or "undefinedtable" in str(e).lower():
+            print(f"Table does not exist yet, skipping delete for {document_id}")
+            return
+        raise e  # If it's another database error, still throw it
