@@ -18,7 +18,7 @@ from llama_index.embeddings.openai import OpenAIEmbedding
 def get_embed_model() -> OpenAIEmbedding:
     return OpenAIEmbedding(
         model_name="nvidia/nemotron-3.5-embed-1b:free",  # Use model_name, NOT model
-        api_key=os.getenv("OPENROUTER_API_KEY"),
+        api_key=settings.OPENROUTER_API_KEY,
         api_base="https://openrouter.ai/api/v1",
     )
 
