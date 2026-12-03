@@ -1,9 +1,10 @@
-from functools import lru_cache
 import os
+from functools import lru_cache
+
 # from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
 from src.core.config import get_settings
-from llama_index.embeddings.openai import OpenAIEmbedding
+
 settings = get_settings()
 COLLECTION_NAME = "documents"
 
@@ -11,20 +12,15 @@ COLLECTION_NAME = "documents"
 TABLE_NAME = settings.TABLE_NAME  # for PGVectorStore
 
 
+from llama_index.embeddings.openai import OpenAIEmbedding
+
+
 def get_embed_model() -> OpenAIEmbedding:
-    """
-    Use OpenRouter's NVIDIA Nemotron embedding model.
-    Note: Vector dimension is 2048, not the previous 384.
-    """
     return OpenAIEmbedding(
-        model="nvidia/nemotron-3.5-embed-1b:free",
-        api_key=os.getenv("OPENROUTER_API_KEY"), # Read from environment variable
+        model_name="nvidia/nemotron-3.5-embed-1b:free",  # Use model_name, NOT model
+        api_key=os.getenv("OPENROUTER_API_KEY"),
         api_base="https://openrouter.ai/api/v1",
-        # Nemotron 3.5 Embed 1B outputs 2048 dimensions [citation:1][citation:7]
-        # Be sure to check whether your PGVectorStore configuration needs adjustment
     )
-
-
 
 
 @lru_cache
@@ -37,7 +33,7 @@ def get_vector_store() -> PGVectorStore:
         database=settings.supabase_db_name,
         user=settings.supabase_db_user,
         password=settings.supabase_db_password,
-        table_name=TABLE_NAME, 
+        table_name=TABLE_NAME,
         schema_name="public",
         embed_dim=2048,  # Replace with your actual model dimensions
         use_jsonb=True,
