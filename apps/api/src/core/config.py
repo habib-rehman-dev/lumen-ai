@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     # Required: app will refuse to start if these are missing
     database_url: str
-    # groq_api_key: str
+    groq_api_key: str
 
     backend_jwt_secret: str  # used to sign JWTs for auth between Next.js and FastAPI
 
