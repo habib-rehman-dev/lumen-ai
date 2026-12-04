@@ -1,6 +1,6 @@
 // Keep in sync with the backend (SUPPORTED_EXTENSIONS and max_upload_mb)
 export const ACCEPT_EXTENSIONS = [".pdf", ".docx", ".txt", ".md", ".csv"];
-export const MAX_UPLOAD_MB = 25;
+export const MAX_UPLOAD_MB = 2;
 
 // Returns what is wrong with the file, or null when it is fine
 export function validateUpload(file: File): string | null {
