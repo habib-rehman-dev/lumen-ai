@@ -9,7 +9,7 @@ import { cn } from "@workspace/ui/lib/utils";
 
 // Keep these in sync with the backend (SUPPORTED_EXTENSIONS and max_upload_mb)
 const ACCEPT = [".pdf", ".docx", ".txt", ".md", ".csv"];
-const MAX_MB = 25;
+const MAX_MB = 2;
 
 export function UploadDropzone() {
   const inputRef = useRef<HTMLInputElement>(null);
