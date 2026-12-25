@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { DocumentSelectionProvider } from "@/components/documents/selection-provider";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { BackendWakeup } from "@/components/layout/backend-wakeup";
 import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -13,11 +14,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { name, email, image } = session.user;
 
   return (
-    <SidebarProvider>
-      <DocumentSelectionProvider>
-        <AppSidebar user={{ name, email, image }} />
-        <SidebarInset>{children}</SidebarInset>
-      </DocumentSelectionProvider>
-    </SidebarProvider>
+    <BackendWakeup>
+      <SidebarProvider>
+        <DocumentSelectionProvider>
+          <AppSidebar user={{ name, email, image }} />
+          <SidebarInset>{children}</SidebarInset>
+        </DocumentSelectionProvider>
+      </SidebarProvider>
+    </BackendWakeup>
   );
 }
