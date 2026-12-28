@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@workspace/ui/components/button";
 
 const POLL_INTERVAL_MS = 3_000;
-const POLL_TIMEOUT_MS = 120_000;
+const POLL_TIMEOUT_MS = 300_000;
 const REQUEST_TIMEOUT_MS = 12_000;
 
 type WakeStatus = "waking" | "ready" | "failed";
@@ -84,7 +84,7 @@ export function BackendWakeup({ children }: { children: React.ReactNode }) {
           </h1>
           <p className="text-sm text-muted-foreground">
             {status === "waking"
-              ? "The backend may be starting from sleep. This can take a little while; your chat and documents will be available as soon as it is ready."
+              ? "The backend may be starting from sleep. This can take a few minutes; your chat and documents will be available as soon as it is ready."
               : "We couldn't reach the backend yet. Check your connection and try again."}
           </p>
         </div>
