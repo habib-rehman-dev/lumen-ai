@@ -28,7 +28,7 @@ export function UploadDropzone() {
       try {
         const { duplicate } = await upload.mutateAsync(file);
         if (duplicate) toast.info(`${file.name} was already uploaded`);
-        else toast.success(`${file.name} uploaded`);
+        else toast.success(`${file.name} uploaded`); 
       } catch (err) {
         toast.error(`${file.name}: ${(err as Error).message}`);
       }
