@@ -1,11 +1,19 @@
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
-const HEALTH_CHECK_TIMEOUT_MS = 10_000;
+const HEALTH_CHECK_TIMEOUT_MS = 25_000;
 
 export async function GET() {
-  const backendUrl = process.env.BACKEND_URL;
+  const backendUrl = process.env.BACKEND_URL?.trim().replace(/\/+$/, "");
   if (!backendUrl) {
-    return Response.json({ status: "unavailable" }, { status: 503 });
+    return Response.json(
+      {
+        status: "unavailable",
+        reason: "missing_config",
+        message: "BACKEND_URL is not configured.",
+      },
+      { status: 503 },
+    );
   }
 
   const controller = new AbortController();
@@ -18,12 +26,26 @@ export async function GET() {
     });
 
     if (!response.ok) {
-      return Response.json({ status: "unavailable" }, { status: 503 });
+      return Response.json(
+        {
+          status: "unavailable",
+          reason: "upstream_status",
+          upstreamStatus: response.status,
+        },
+        { status: 503 },
+      );
     }
 
     return Response.json({ status: "ok" });
-  } catch {
-    return Response.json({ status: "unavailable" }, { status: 503 });
+  } catch (error) {
+    const isTimeout = error instanceof Error && error.name === "AbortError";
+    return Response.json(
+      {
+        status: "unavailable",
+        reason: isTimeout ? "timeout" : "unreachable",
+      },
+      { status: 503 },
+    );
   } finally {
     clearTimeout(timeout);
   }
