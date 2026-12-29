@@ -58,6 +58,7 @@ The web app handles the user interface and authentication. It calls the API, whi
    ```dotenv
    DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@HOST:5432/DATABASE
    GROQ_API_KEY=your-groq-api-key
+   OPENROUTER_API_KEY=your-openrouter-api-key
    BACKEND_JWT_SECRET=use-the-same-random-secret-in-both-apps
    INTERNAL_API_KEY=use-the-same-random-key-in-both-apps
 
@@ -102,6 +103,7 @@ The web app handles the user interface and authentication. It calls the API, whi
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | Async SQLAlchemy PostgreSQL URL for application data. |
 | `GROQ_API_KEY` | Yes | API key used for Groq chat and query-rewrite models. |
+| `OPENROUTER_API_KEY` | Yes | API key used by the OpenRouter embedding integration. |
 | `BACKEND_JWT_SECRET` | Yes | Shared signing secret used by the web app and API to authenticate requests. |
 | `INTERNAL_API_KEY` | Yes | Shared key for trusted web-app-to-API authentication calls. |
 | `SUPABASE_DB_HOST` | Yes | PostgreSQL host for the vector store. |
@@ -138,7 +140,12 @@ uv run fastapi dev
 ## API deployment
 
 When deploying the API from `apps/api`, use Python 3.12 and configure all required
-environment variables in the hosting platform. Do not upload or commit `apps/api/.env`.
+environment variables in the hosting platform: `DATABASE_URL`, `GROQ_API_KEY`,
+`OPENROUTER_API_KEY`, `BACKEND_JWT_SECRET`, `INTERNAL_API_KEY`, and
+`SUPABASE_DB_HOST`, `SUPABASE_DB_PORT`, `SUPABASE_DB_NAME`, `SUPABASE_DB_USER`,
+and `SUPABASE_DB_PASSWORD`. The Render blueprint declares these as unsynced
+secrets so they can be supplied securely in Render. Do not upload or commit
+`apps/api/.env`.
 
 Build command:
 
