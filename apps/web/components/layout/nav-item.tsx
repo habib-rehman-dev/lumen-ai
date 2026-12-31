@@ -14,6 +14,7 @@ type Props = {
 
 export function NavItem({ icon: Icon, label, href, onClick, active, trailing }: Props) {
   const className = cn(
+    "lumen-nav-item",
     "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-sidebar-foreground",
     "transition-colors hover:bg-sidebar-accent",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",

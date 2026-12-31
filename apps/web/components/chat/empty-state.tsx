@@ -1,32 +1,64 @@
-import { Sparkles } from "lucide-react";
+import { FileText, Plus } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
 
-const SUGGESTIONS = [
-  "Summarize the main points",
-  "What are the key takeaways?",
-  "List the important names, dates, and numbers",
-];
+const EXAMPLE_QUESTION =
+  "Summarize the main goals in the product strategy.\nWhat evidence supports the roadmap?";
 
-export function EmptyState({ hasDocs, onPick }: { hasDocs: boolean; onPick: (text: string) => void }) {
+export function EmptyState({
+  hasDocs,
+  exampleSource,
+  onPick,
+}: {
+  hasDocs: boolean;
+  exampleSource?: string;
+  onPick: (text: string) => void;
+}) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 text-center">
-      <div className="rounded-full bg-muted p-3"><Sparkles className="size-6" /></div>
-      <div>
-        <h2 className="text-xl font-semibold">Ask your documents anything</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {hasDocs
-            ? "Answers come only from your selected documents, with sources."
-            : "Open Documents (top right) and upload a file to get started."}
-        </p>
-      </div>
-      {hasDocs && (
-        <div className="flex flex-wrap justify-center gap-2">
-          {SUGGESTIONS.map((s) => (
-            <Button key={s} variant="outline" size="sm" onClick={() => onPick(s)}>{s}</Button>
-          ))}
+    <div className="lumen-empty-state min-h-0 flex-1 overflow-y-auto px-6">
+      <div className="lumen-empty-content">
+        <div className="lumen-empty-intro">
+          <div className="lumen-empty-icon" aria-hidden="true">
+            <Plus />
+          </div>
+          <h2>Ask your documents</h2>
+          <p>Answers grounded in the files you select.</p>
         </div>
-      )}
+
+        {hasDocs ? (
+          <section className="lumen-example-conversation" aria-label="Example conversation preview">
+            <Button
+              type="button"
+              variant="ghost"
+              className="lumen-example-question"
+              onClick={() => onPick(EXAMPLE_QUESTION)}
+            >
+              {EXAMPLE_QUESTION}
+            </Button>
+            <div className="lumen-example-answer">
+              <div className="lumen-example-avatar" aria-hidden="true">
+                <Plus />
+              </div>
+              <div>
+                <p>The strategy prioritizes three outcomes:</p>
+                <ul>
+                  <li>improve document discovery</li>
+                  <li>reduce time spent finding key information</li>
+                  <li>connect recommendations to source material</li>
+                </ul>
+                <span className="lumen-example-citation">
+                  <FileText aria-hidden="true" />
+                  {exampleSource ?? "Product strategy.pdf"} · p. 4
+                </span>
+              </div>
+            </div>
+          </section>
+        ) : (
+          <p className="lumen-empty-no-docs">
+            Open Documents above and upload a file to get started.
+          </p>
+        )}
+      </div>
     </div>
   );
 }

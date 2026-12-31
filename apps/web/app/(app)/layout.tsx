@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import type { CSSProperties } from "react";
 
 import { auth } from "@/auth";
 import { DocumentSelectionProvider } from "@/components/documents/selection-provider";
@@ -15,10 +16,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <BackendWakeup>
-      <SidebarProvider>
+      <SidebarProvider
+        className="lumen-sidebar-provider"
+        style={{ "--sidebar-width": "290px" } as CSSProperties}
+      >
         <DocumentSelectionProvider>
           <AppSidebar user={{ name, email, image }} />
-          <SidebarInset>{children}</SidebarInset>
+          <SidebarInset className="lumen-sidebar-inset">{children}</SidebarInset>
         </DocumentSelectionProvider>
       </SidebarProvider>
     </BackendWakeup>

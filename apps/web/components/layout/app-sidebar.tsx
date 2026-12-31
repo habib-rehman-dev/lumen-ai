@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Library, Plus, Search } from "lucide-react";
+import { ChevronDown, FileText, Library, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -13,15 +13,13 @@ import { SearchDialog } from "@/components/layout/search-dialog";
 import { UserMenu, type SidebarUser } from "@/components/layout/user-menu";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarTrigger, useSidebar,
+  Sidebar, SidebarContent, SidebarFooter, SidebarHeader, useSidebar,
 } from "@workspace/ui/components/sidebar";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { useChats, useDeleteChat, useUpdateChat } from "@/hooks/use-chats";
 import { useDocuments } from "@/hooks/use-documents";
 import type { ChatSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
-
-const RECENT_LIMIT = 15; // more than this -> "View all"
 
 type SectionProps = {
   label: string;
@@ -30,11 +28,10 @@ type SectionProps = {
   onNavigate: () => void;
   onTogglePin: (chat: ChatSummary) => void;
   onDelete: (chat: ChatSummary) => void;
-  footer?: React.ReactNode;
 };
 
 // A collapsible group of chats ("Pinned", "Chats")
-function ChatSection({ label, chats, pathname, onNavigate, onTogglePin, onDelete, footer }: SectionProps) {
+function ChatSection({ label, chats, pathname, onNavigate, onTogglePin, onDelete }: SectionProps) {
   const [open, setOpen] = useState(true);
   return (
     <section>
@@ -49,7 +46,7 @@ function ChatSection({ label, chats, pathname, onNavigate, onTogglePin, onDelete
       </button>
       {open && (
         <>
-          <ul className="mt-0.5 space-y-0.5">
+          <ul className="mt-0.5 flex flex-col gap-0.5">
             {chats.map((chat) => (
               <ChatListItem
                 key={chat.id}
@@ -61,7 +58,6 @@ function ChatSection({ label, chats, pathname, onNavigate, onTogglePin, onDelete
               />
             ))}
           </ul>
-          {footer}
         </>
       )}
     </section>
@@ -73,17 +69,18 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
   const router = useRouter();
   const { setOpenMobile } = useSidebar();
   const { data: chats, isLoading, isError } = useChats();
-  const { data: docs } = useDocuments();
+  const { data: docs, isLoading: documentsLoading } = useDocuments();
   const deleteChat = useDeleteChat();
   const updateChat = useUpdateChat();
 
-  const [searchOpen, setSearchOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [toDelete, setToDelete] = useState<ChatSummary | null>(null);
 
   const closeMobile = () => setOpenMobile(false); // closes the drawer on phones
   const pinned = (chats ?? []).filter((c) => c.pinned);
   const recent = (chats ?? []).filter((c) => !c.pinned);
+  const readyDocuments = (docs ?? []).filter((doc) => doc.status === "ready");
 
   function openDialog(open: () => void) {
     closeMobile(); // don't stack a dialog on top of the open drawer
@@ -115,68 +112,93 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
   return (
     <>
       <Sidebar>
-        <SidebarHeader className="gap-3 p-3 pb-2">
-          <div className="flex items-center gap-1 px-1">
-            <SidebarTrigger className="size-8" />
-            <Link href="/" onClick={closeMobile} className="font-serif text-xl tracking-tight">
-              RAG Workspace
+        <SidebarHeader className="lumen-sidebar-header">
+          <div className="lumen-brand-row">
+            <Link href="/" onClick={closeMobile} className="lumen-brand">
+              <span className="lumen-brand-mark" aria-hidden="true"><Plus /></span>
+              <span>Lumen AI</span>
             </Link>
+            <button
+              type="button"
+              className="lumen-brand-search"
+              aria-label="Search chats"
+              onClick={() => openDialog(() => setSearchOpen(true))}
+            >
+              <Search aria-hidden="true" />
+            </button>
           </div>
-          <nav className="space-y-0.5">
+          <nav className="lumen-sidebar-nav">
             <NavItem icon={Plus} label="New chat" href="/" active={pathname === "/"} onClick={closeMobile} />
-            <NavItem icon={Search} label="Search" onClick={() => openDialog(() => setSearchOpen(true))} />
-            <NavItem
-              icon={Library}
-              label="Docs"
-              onClick={() => openDialog(() => setLibraryOpen(true))}
-              trailing={docs?.length ? <span className="text-xs text-muted-foreground">{docs.length}</span> : null}
-            />
           </nav>
         </SidebarHeader>
 
-        <SidebarContent className="gap-4 px-3 pb-3 pt-2">
-          {/* Fixed widths, not random ones (random widths caused the first hydration error) */}
-          {isLoading && (
-            <div className="space-y-2.5 px-3">
-              {[80, 60, 70, 50, 65].map((w) => (
-                <Skeleton key={w} className="h-4" style={{ width: `${w}%` }} />
-              ))}
-            </div>
-          )}
+        <SidebarContent className="lumen-sidebar-content">
+          <section className="lumen-library-section">
+            <button
+              type="button"
+              className="lumen-library-heading"
+              onClick={() => openDialog(() => setLibraryOpen(true))}
+              aria-label="Open your document library"
+            >
+              <span>YOUR LIBRARY</span>
+              <Library aria-hidden="true" />
+            </button>
+            {documentsLoading ? (
+              <div className="lumen-library-loading">
+                {[80, 60, 70].map((w) => (
+                  <Skeleton key={w} className="h-4" style={{ width: `${w}%` }} />
+                ))}
+              </div>
+            ) : readyDocuments.length > 0 ? (
+              <ul className="lumen-library-list">
+                {readyDocuments.slice(0, 3).map((doc, index) => (
+                  <li key={doc.id}>
+                    <button
+                      type="button"
+                      className="lumen-library-document"
+                      data-featured={index === 0}
+                      onClick={() => openDialog(() => setLibraryOpen(true))}
+                      title={doc.filename}
+                    >
+                      <span className={`lumen-library-file-icon lumen-library-file-icon-${index}`}>
+                        <FileText aria-hidden="true" />
+                      </span>
+                      <span>{doc.filename}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <button
+                type="button"
+                className="lumen-library-empty"
+                onClick={() => openDialog(() => setLibraryOpen(true))}
+              >
+                <FileText aria-hidden="true" />
+                <span>Add your first document</span>
+              </button>
+            )}
+          </section>
+
           {isError && <p className="px-3 text-sm text-muted-foreground">Couldn&apos;t load chats.</p>}
-          {chats?.length === 0 && (
-            <p className="px-3 text-sm text-muted-foreground">No chats yet. Start one above.</p>
-          )}
 
           {pinned.length > 0 && <ChatSection label="Pinned" chats={pinned} {...sectionProps} />}
           {recent.length > 0 && (
             <ChatSection
               label="Chats"
-              chats={recent.slice(0, RECENT_LIMIT)}
+              chats={recent}
               {...sectionProps}
-              footer={
-                recent.length > RECENT_LIMIT && (
-                  <button
-                    type="button"
-                    onClick={() => openDialog(() => setSearchOpen(true))}
-                    className="mt-1 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    View all
-                  </button>
-                )
-              }
             />
           )}
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-sidebar-border/70 p-2">
+        <SidebarFooter className="lumen-sidebar-footer">
           <UserMenu user={user} />
         </SidebarFooter>
       </Sidebar>
 
-      {/* Dialogs live outside <Sidebar>, so closing the phone drawer doesn't unmount them */}
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
       <LibraryDialog open={libraryOpen} onOpenChange={setLibraryOpen} />
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
       <ConfirmDialog
         open={!!toDelete}
         onOpenChange={(open) => !open && setToDelete(null)}

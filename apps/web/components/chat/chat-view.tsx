@@ -80,7 +80,7 @@ export function ChatView({ chatId, title, initialMessages, initialScope = null }
   const busy = chat.status === "submitted" || chat.status === "streaming";
 
   return (
-    <div className="flex h-svh flex-col">
+    <div className="lumen-chat-view flex h-full min-h-0 flex-col">
       <AppHeader title={title}>
         <DocumentsSheet
           selectedIds={scope.ids}
@@ -91,12 +91,16 @@ export function ChatView({ chatId, title, initialMessages, initialScope = null }
       </AppHeader>
 
       {chat.messages.length === 0 ? (
-        <EmptyState hasDocs={hasDocs} onPick={(text) => chat.sendMessage({ text })} />
+        <EmptyState
+          hasDocs={hasDocs}
+          exampleSource={docs?.find((doc) => doc.status === "ready")?.filename}
+          onPick={(text) => chat.sendMessage({ text })}
+        />
       ) : (
         <MessageList messages={chat.messages} status={chat.status} />
       )}
 
-      <div className="mx-auto w-full max-w-3xl space-y-2 px-4 pb-4">
+      <div className="lumen-chat-controls mx-auto flex w-full flex-col gap-2">
         {chat.error && (
           <Alert variant="destructive">
             <AlertCircle className="size-4" />
@@ -122,9 +126,6 @@ export function ChatView({ chatId, title, initialMessages, initialScope = null }
           onSend={(text) => chat.sendMessage({ text })}
           onStop={() => chat.stop()}
         />
-        <p className="text-center text-xs text-muted-foreground">
-          Answers come from your attached documents. Double-check anything important.
-        </p>
       </div>
     </div>
   );

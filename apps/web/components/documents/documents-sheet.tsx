@@ -1,10 +1,7 @@
 "use client";
 
-import { FileText } from "lucide-react";
-
 import { DocumentRow } from "@/components/documents/document-row";
 import { UploadDropzone } from "@/components/documents/upload-dropzone";
-import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import {
@@ -42,13 +39,13 @@ export function DocumentsSheet({
                     <Button
                         {...props}
                         type="button"
+                        className="lumen-document-count"
                         variant="outline"
                         size="sm"
                         aria-expanded={open}
                     >
-                        <FileText />
-                        Documents
-                        <Badge variant="secondary">{selectedCount}</Badge>
+                        <span className="lumen-document-dot" aria-hidden="true" />
+                        <span>{selectedCount} documents</span>
                     </Button>
                 )}
             />

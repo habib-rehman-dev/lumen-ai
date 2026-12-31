@@ -32,3 +32,703 @@
   --sidebar-border: oklch(0.27 0.006 70);
   --sidebar-ring: oklch(0.5 0.03 60);
 }
+
+.lumen-sidebar-provider {
+  --background: #fcfbf8;
+  --foreground: #283730;
+  --card: #fff;
+  --card-foreground: #283730;
+  --popover: #fff;
+  --popover-foreground: #283730;
+  --primary: #4f786c;
+  --primary-foreground: #fff;
+  --secondary: #f0eee8;
+  --secondary-foreground: #35443d;
+  --muted: #eef2ee;
+  --muted-foreground: #89918b;
+  --accent: #e8e5de;
+  --accent-foreground: #35443d;
+  --border: #e1e4de;
+  --input: #e1e4de;
+  --ring: #8ca89b;
+  --radius: 14px;
+  --sidebar: #f4f2ed;
+  --sidebar-foreground: #45524b;
+  --sidebar-primary: #4f786c;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #e8e5de;
+  --sidebar-accent-foreground: #35443d;
+  --sidebar-border: #e1dfd8;
+  --sidebar-ring: #8ca89b;
+
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.lumen-sidebar-provider [data-slot="sidebar-container"] {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  height: auto;
+}
+
+.lumen-sidebar-provider [data-slot="sidebar-gap"] {
+  height: 100%;
+}
+
+.lumen-sidebar-provider [data-slot="sidebar-inset"] {
+  min-width: 0;
+  min-height: 0;
+}
+
+.lumen-sidebar-header {
+  gap: 20px;
+  padding: 34px 28px 0;
+}
+
+.lumen-brand-row {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lumen-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #24332e;
+  font-size: 21px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lumen-brand-search {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #647068;
+  cursor: pointer;
+  opacity: 0;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.lumen-brand-row:hover .lumen-brand-search,
+.lumen-brand-search:focus-visible {
+  background: #e8e5de;
+  opacity: 1;
+}
+
+.lumen-brand-search svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lumen-brand-mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f786c, #8ca89b);
+  color: #fff;
+}
+
+.lumen-brand-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.lumen-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lumen-nav-item {
+  height: 48px;
+  padding-inline: 20px;
+  border-radius: 13px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.lumen-nav-item[aria-current="page"] {
+  background: #e8e5de;
+  color: #35443d;
+  font-weight: 700;
+}
+
+.lumen-sidebar-content {
+  gap: 28px;
+  padding: 34px 28px 16px;
+}
+
+.lumen-library-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lumen-library-heading {
+  display: flex;
+  min-height: 21px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #89918b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+.lumen-library-heading svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.lumen-library-heading:hover svg,
+.lumen-library-heading:focus-visible svg {
+  opacity: 1;
+}
+
+.lumen-library-list,
+.lumen-library-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lumen-library-document {
+  display: flex;
+  width: 100%;
+  min-height: 45px;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #67716a;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lumen-library-document[data-featured="true"],
+.lumen-library-document:hover {
+  background: #fff;
+  color: #45524b;
+}
+
+.lumen-library-document > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lumen-library-file-icon {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: #d9e7df;
+  color: #4f786c;
+}
+
+.lumen-library-file-icon svg {
+  width: 13px;
+  height: 14px;
+}
+
+.lumen-library-file-icon-1 {
+  background: #f2e3d6;
+  color: #b27b59;
+}
+
+.lumen-library-file-icon-2 {
+  background: #e3e1f2;
+  color: #7771a2;
+}
+
+.lumen-library-empty {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #67716a;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+}
+
+.lumen-library-empty svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lumen-sidebar-footer {
+  border-top: 0;
+  padding: 8px 18px;
+}
+
+.lumen-chat-view {
+  background: #fcfbf8;
+}
+
+.lumen-chat-header {
+  height: 80px;
+  padding-inline: 46px;
+  border-bottom: 1px solid rgb(225 228 222 / 45%);
+}
+
+.lumen-chat-title {
+  color: #283730;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lumen-document-count {
+  height: 38px;
+  gap: 10px;
+  padding-inline: 18px;
+  border-color: transparent;
+  border-radius: 9999px;
+  background: #f0eee8;
+  color: #647068;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.lumen-document-count:hover {
+  background: #e8e5de;
+  color: #45524b;
+}
+
+.lumen-document-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #789b83;
+}
+
+.lumen-empty-state {
+  display: flex;
+  justify-content: center;
+}
+
+.lumen-empty-content {
+  width: min(904px, 100%);
+  padding-top: 27px;
+  padding-bottom: 28px;
+  transform: translateX(11px);
+}
+
+.lumen-empty-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translate(-24px, 6px);
+}
+
+.lumen-empty-icon {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6eee8;
+  color: #4f786c;
+}
+
+.lumen-empty-icon svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 2.5;
+}
+
+.lumen-empty-intro h2 {
+  margin: 14px 0 0;
+  color: #273630;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lumen-empty-intro p {
+  margin: 6px 0 0;
+  color: #89918b;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.lumen-example-conversation {
+  width: min(614px, 100%);
+  margin-top: 42px;
+}
+
+.lumen-example-question {
+  display: flex;
+  width: 100%;
+  min-height: 71px;
+  justify-content: flex-start;
+  padding: 14px 30px;
+  border-radius: 18px;
+  background: #eef2ee;
+  color: #52635a;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.lumen-example-question:hover {
+  background: #e6eee8;
+  color: #36443c;
+}
+
+.lumen-example-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 28px;
+  padding-left: 8px;
+  color: #52635a;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.lumen-example-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f786c, #8ca89b);
+  color: #fff;
+}
+
+.lumen-example-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lumen-example-answer p {
+  margin: 0 0 2px;
+  color: #36443c;
+  font-size: 17px;
+}
+
+.lumen-example-answer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lumen-example-answer li::before {
+  content: "• ";
+}
+
+.lumen-example-citation {
+  display: inline-flex;
+  width: min(257px, 100%);
+  min-height: 31px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: #e6eee8;
+  color: #4f786c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lumen-example-citation svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  stroke: currentColor;
+}
+
+.lumen-empty-no-docs {
+  margin: 42px 0 0;
+  color: #89918b;
+  font-size: 15px;
+  text-align: center;
+}
+
+.lumen-chat-controls {
+  width: min(904px, calc(100% - 48px));
+  max-width: none;
+  padding: 0 0 26px;
+  transform: translateX(11px);
+}
+
+.lumen-composer {
+  min-height: 53px;
+  border: 1px solid #e1e4de;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.lumen-composer:focus-within {
+  border-color: #b5c5b9;
+  box-shadow: 0 0 0 2px rgb(140 168 155 / 16%);
+}
+
+.lumen-composer-textarea {
+  min-height: 51px;
+  padding: 15px 58px 13px 29px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+  color: #36443c;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.lumen-composer-textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.lumen-composer-textarea::placeholder {
+  color: #9aa19b;
+  opacity: 1;
+}
+
+.lumen-composer-attach {
+  bottom: 8px;
+  left: 8px;
+}
+
+.lumen-composer-attach > * {
+  width: 30px;
+  height: 30px;
+}
+
+.lumen-composer-send {
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  background: #4f786c;
+  color: #fff;
+}
+
+.lumen-composer-send:hover {
+  background: #41675c;
+  color: #fff;
+}
+
+.lumen-composer-send:disabled {
+  background: #b6c6ba;
+  color: #fff;
+}
+
+.lumen-message-list {
+  width: min(904px, 100%);
+  max-width: none;
+  padding: 30px 0;
+}
+
+.lumen-user-bubble {
+  border-radius: 18px;
+  background: #eef2ee;
+  color: #52635a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.lumen-assistant-avatar {
+  overflow: visible;
+  border: 0;
+  background: linear-gradient(135deg, #4f786c, #8ca89b);
+  color: #fff;
+}
+
+.lumen-assistant-avatar [data-slot="avatar-fallback"] {
+  background: transparent;
+  color: inherit;
+}
+
+.lumen-assistant-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lumen-assistant-message {
+  color: #52635a;
+}
+
+@media (max-width: 767px) {
+  .lumen-sidebar-header {
+    gap: 16px;
+    padding: 20px 22px 0;
+  }
+
+  .lumen-sidebar-content {
+    padding: 26px 22px 12px;
+  }
+
+  .lumen-chat-header {
+    height: 64px;
+    padding-inline: 18px;
+  }
+
+  .lumen-chat-title {
+    font-size: 19px;
+  }
+
+  .lumen-document-count {
+    height: 34px;
+    gap: 7px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .lumen-empty-state {
+    padding-inline: 20px;
+  }
+
+  .lumen-empty-content {
+    padding-top: 28px;
+    transform: none;
+  }
+
+  .lumen-empty-intro {
+    transform: none;
+  }
+
+  .lumen-empty-intro h2 {
+    font-size: 25px;
+  }
+
+  .lumen-empty-intro p {
+    font-size: 15px;
+  }
+
+  .lumen-example-conversation {
+    margin-top: 32px;
+  }
+
+  .lumen-example-question {
+    min-height: 64px;
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+
+  .lumen-example-answer {
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .lumen-example-answer p {
+    font-size: 15px;
+  }
+
+  .lumen-chat-controls {
+    width: calc(100% - 32px);
+    padding-bottom: 16px;
+    transform: none;
+  }
+
+  .lumen-composer-textarea {
+    padding-left: 27px;
+    font-size: 15px;
+  }
+
+  .lumen-message-list {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 768px) {
+  .lumen-empty-content {
+    padding-top: 24px;
+  }
+
+  .lumen-empty-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .lumen-empty-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lumen-empty-intro h2 {
+    font-size: 26px;
+  }
+
+  .lumen-empty-intro p {
+    font-size: 15px;
+  }
+
+  .lumen-example-conversation {
+    margin-top: 28px;
+  }
+
+  .lumen-example-question {
+    min-height: 64px;
+    font-size: 15px;
+  }
+
+  .lumen-example-answer {
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .lumen-example-answer p {
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .lumen-example-citation {
+    min-height: 28px;
+    margin-top: 10px;
+  }
+}

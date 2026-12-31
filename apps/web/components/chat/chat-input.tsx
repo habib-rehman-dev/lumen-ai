@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Square } from "lucide-react";
+import { ArrowRight, Square } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@workspace/ui/components/button";
@@ -25,7 +25,7 @@ export function ChatInput({ busy, sendDisabled, attach, onSend, onStop }: Props)
   }
 
   return (
-    <div className="relative">
+    <div className="lumen-composer relative">
       <Textarea
         value={value}
         onChange={(e) => setValue(e.target.value)}
@@ -36,21 +36,21 @@ export function ChatInput({ busy, sendDisabled, attach, onSend, onStop }: Props)
             submit();
           }
         }}
-        placeholder="Ask about your documents…"
+        placeholder="Ask a question about selected documents..."
         rows={1}
         maxLength={8000}
-        className="max-h-48 min-h-12 resize-none pl-12 pr-14"  /* room for both buttons */
+        className="lumen-composer-textarea max-h-48 min-h-12 resize-none pl-12 pr-14"
       />
-      <div className="absolute bottom-2 left-2">{attach}</div>
+      <div className="lumen-composer-attach absolute bottom-2 left-2">{attach}</div>
       {busy ? (
-        <Button size="icon" className="absolute bottom-2 right-2 size-8 rounded-full"
+        <Button size="icon" className="lumen-composer-send absolute bottom-2 right-2 size-8 rounded-full"
                 onClick={onStop} aria-label="Stop generating">
-          <Square className="size-3.5 fill-current" />
+          <Square data-icon="inline-start" className="fill-current" />
         </Button>
       ) : (
-        <Button size="icon" className="absolute bottom-2 right-2 size-8 rounded-full"
+        <Button size="icon" className="lumen-composer-send absolute bottom-2 right-2 size-8 rounded-full"
                 onClick={submit} disabled={!canSend} aria-label="Send message">
-          <ArrowUp className="size-4" />
+          <ArrowRight data-icon="inline-start" />
         </Button>
       )}
     </div>
