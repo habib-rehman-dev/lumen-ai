@@ -10,7 +10,7 @@ import { Sources } from "@/components/chat/sources";
 
 function AssistantAvatar() {
   return (
-    <Avatar className="lumen-assistant-avatar size-8 shrink-0">
+    <Avatar className="lumen-assistant-avatar size-7 shrink-0">
       <AvatarFallback><Plus aria-hidden="true" /></AvatarFallback>
     </Avatar>
   );
@@ -33,7 +33,7 @@ export function MessageItem({ message }: { message: UIMessage }) {
       const citations = getMessageCitations(message);
 
   return (
-    <div className="lumen-assistant-message flex gap-3">
+    <div className="lumen-assistant-message flex gap-2.5">
       <AssistantAvatar />
       <div className="min-w-0 flex-1 pt-1">
         <Markdown citations={citations}>{text}</Markdown>
@@ -46,7 +46,7 @@ export function MessageItem({ message }: { message: UIMessage }) {
 // Three bouncing dots, shown while we wait for the first words of an answer
 export function ThinkingIndicator() {
     return (
-        <div className="flex gap-3" role="status" aria-label="Assistant is thinking">
+        <div className="flex gap-2.5" role="status" aria-label="Assistant is thinking">
             <AssistantAvatar />
             <div className="flex items-center gap-1 pt-3">
                 {[0, 150, 300].map((delay) => (

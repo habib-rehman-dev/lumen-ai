@@ -22,7 +22,7 @@ export function NavItem({ icon: Icon, label, href, onClick, active, trailing }: 
   );
   const content = (
     <>
-      <Icon className="size-4.5 shrink-0" />
+      <Icon className="size-4 shrink-0" />
       <span className="flex-1 truncate">{label}</span>
       {trailing}
     </>

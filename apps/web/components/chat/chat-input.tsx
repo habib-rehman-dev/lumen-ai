@@ -1,58 +1,146 @@
-"use client";
+"use client"
 
-import { ArrowRight, Square } from "lucide-react";
-import { useState } from "react";
+import { ArrowUp, ChevronDown, Square } from "lucide-react"
+import { useState } from "react"
 
-import { Button } from "@workspace/ui/components/button";
-import { Textarea } from "@workspace/ui/components/textarea";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@workspace/ui/components/input-group"
 
 type Props = {
-  busy: boolean;
-  sendDisabled?: boolean;        // e.g. an attached file is still processing
-  attach?: React.ReactNode;      // the "+" button, shown inside the box
-  onSend: (text: string) => void;
-  onStop: () => void;
-};
+  busy: boolean
+  sendDisabled?: boolean
+  attach?: React.ReactNode
+  onSend: (text: string) => void
+  onStop: () => void
+}
 
-export function ChatInput({ busy, sendDisabled, attach, onSend, onStop }: Props) {
-  const [value, setValue] = useState("");
-  const canSend = value.trim().length > 0 && !busy && !sendDisabled;
+export function ChatInput({
+  busy,
+  sendDisabled,
+  attach,
+  onSend,
+  onStop,
+}: Props) {
+  const [value, setValue] = useState("")
+  const canSend = value.trim().length > 0 && !busy && !sendDisabled
 
   function submit() {
-    if (!canSend) return;
-    onSend(value.trim());
-    setValue("");
+    if (!canSend) return
+    onSend(value.trim())
+    setValue("")
   }
 
   return (
-    <div className="lumen-composer relative">
-      <Textarea
+    <InputGroup className="lumen-composer">
+      <InputGroupTextarea
+        aria-label="Message"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onKeyDown={(e) => {
-          // Enter sends, Shift+Enter adds a new line (not while composing with an IME)
-          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-            e.preventDefault();
-            submit();
+        onChange={(event) => setValue(event.target.value)}
+        onKeyDown={(event) => {
+          if (
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            !event.nativeEvent.isComposing
+          ) {
+            event.preventDefault()
+            submit()
           }
         }}
-        placeholder="Ask a question about selected documents..."
+        placeholder="Ask a question about your documents..."
         rows={1}
         maxLength={8000}
-        className="lumen-composer-textarea max-h-48 min-h-12 resize-none pl-12 pr-14"
+        className="lumen-composer-textarea"
       />
-      <div className="lumen-composer-attach absolute bottom-2 left-2">{attach}</div>
-      {busy ? (
-        <Button size="icon" className="lumen-composer-send absolute bottom-2 right-2 size-8 rounded-full"
-                onClick={onStop} aria-label="Stop generating">
-          <Square data-icon="inline-start" className="fill-current" />
-        </Button>
-      ) : (
-        <Button size="icon" className="lumen-composer-send absolute bottom-2 right-2 size-8 rounded-full"
-                onClick={submit} disabled={!canSend} aria-label="Send message">
-          <ArrowRight data-icon="inline-start" />
-        </Button>
-      )}
-    </div>
-  );
+
+      <InputGroupAddon align="block-end" className="lumen-composer-toolbar">
+        <div className="flex min-w-0 items-center gap-1">
+          {attach}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <InputGroupButton
+                  aria-label="Model: Qwen 3.8"
+                  className="lumen-composer-control"
+                />
+              }
+            >
+              Qwen 3.8
+              <ChevronDown aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="start" className="w-56">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Model</DropdownMenuLabel>
+              </DropdownMenuGroup>
+              <DropdownMenuRadioGroup defaultValue="qwen/qwen3.8-27b">
+                <DropdownMenuRadioItem value="qwen/qwen3.8-27b">
+                  Qwen 3.8
+                </DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+              <p className="px-2 py-1 text-xs text-muted-foreground">
+                Only enabled model
+              </p>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <InputGroupButton
+                  aria-label="Effort: Medium"
+                  className="lumen-composer-control"
+                />
+              }
+            >
+              Medium
+              <ChevronDown aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="start" className="w-48">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Effort · fixed</DropdownMenuLabel>
+              </DropdownMenuGroup>
+              <DropdownMenuRadioGroup defaultValue="medium">
+                <DropdownMenuRadioItem value="medium">
+                  Medium
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="low" disabled>
+                  Low
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="high" disabled>
+                  High
+                </DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+
+        <InputGroupButton
+          size="icon-sm"
+          className="lumen-composer-send"
+          onClick={busy ? onStop : submit}
+          disabled={!busy && !canSend}
+          aria-label={busy ? "Stop generating" : "Send message"}
+        >
+          {busy ? (
+            <Square data-icon="inline-start" className="fill-current" />
+          ) : (
+            <ArrowUp data-icon="inline-start" />
+          )}
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  )
 }

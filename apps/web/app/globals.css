@@ -90,13 +90,13 @@
 }
 
 .lumen-sidebar-header {
-  gap: 20px;
-  padding: 34px 28px 0;
+  gap: 14px;
+  padding: 24px 24px 0;
 }
 
 .lumen-brand-row {
   display: flex;
-  min-height: 36px;
+  min-height: 32px;
   align-items: center;
   justify-content: space-between;
 }
@@ -104,9 +104,9 @@
 .lumen-brand {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   color: #24332e;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -138,8 +138,8 @@
 
 .lumen-brand-mark {
   display: inline-flex;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -148,8 +148,8 @@
 }
 
 .lumen-brand-mark svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 
 .lumen-sidebar-nav {
@@ -159,10 +159,10 @@
 }
 
 .lumen-nav-item {
-  height: 48px;
-  padding-inline: 20px;
-  border-radius: 13px;
-  font-size: 16px;
+  height: 42px;
+  padding-inline: 16px;
+  border-radius: 11px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -173,19 +173,19 @@
 }
 
 .lumen-sidebar-content {
-  gap: 28px;
-  padding: 34px 28px 16px;
+  gap: 22px;
+  padding: 24px 24px 12px;
 }
 
 .lumen-library-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 
 .lumen-library-heading {
   display: flex;
-  min-height: 21px;
+  min-height: 18px;
   align-items: center;
   justify-content: space-between;
   padding: 0 4px;
@@ -193,9 +193,9 @@
   background: transparent;
   color: #89918b;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-align: left;
 }
 
@@ -224,17 +224,17 @@
 .lumen-library-document {
   display: flex;
   width: 100%;
-  min-height: 45px;
+  min-height: 40px;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   overflow: hidden;
-  padding: 0 18px;
+  padding: 0 14px;
   border: 0;
   border-radius: 11px;
   background: transparent;
   color: #67716a;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 14px;
   text-align: left;
   transition: background-color 150ms ease, color 150ms ease;
 }
@@ -253,9 +253,9 @@
 
 .lumen-library-file-icon {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
   align-items: center;
   justify-content: center;
   border-radius: 5px;
@@ -264,8 +264,8 @@
 }
 
 .lumen-library-file-icon svg {
-  width: 13px;
-  height: 14px;
+  width: 12px;
+  height: 13px;
 }
 
 .lumen-library-file-icon-1 {
@@ -280,21 +280,21 @@
 
 .lumen-library-empty {
   display: flex;
-  min-height: 44px;
+  min-height: 40px;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 0 10px;
   border: 0;
   background: transparent;
   color: #67716a;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
   text-align: left;
 }
 
 .lumen-library-empty svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .lumen-sidebar-footer {
@@ -307,26 +307,26 @@
 }
 
 .lumen-chat-header {
-  height: 80px;
-  padding-inline: 46px;
+  height: 72px;
+  padding-inline: 40px;
   border-bottom: 1px solid rgb(225 228 222 / 45%);
 }
 
 .lumen-chat-title {
   color: #283730;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
 }
 
 .lumen-document-count {
-  height: 38px;
-  gap: 10px;
-  padding-inline: 18px;
+  height: 34px;
+  gap: 8px;
+  padding-inline: 14px;
   border-color: transparent;
   border-radius: 9999px;
   background: #f0eee8;
   color: #647068;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
 }
 
@@ -336,8 +336,8 @@
 }
 
 .lumen-document-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #789b83;
 }
@@ -349,8 +349,8 @@
 
 .lumen-empty-content {
   width: min(904px, 100%);
-  padding-top: 27px;
-  padding-bottom: 28px;
+  padding-top: 22px;
+  padding-bottom: 20px;
   transform: translateX(11px);
 }
 
@@ -359,13 +359,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transform: translate(-24px, 6px);
+  transform: translate(-24px, 4px);
 }
 
 .lumen-empty-icon {
   display: grid;
-  width: 66px;
-  height: 66px;
+  width: 56px;
+  height: 56px;
   place-items: center;
   border-radius: 50%;
   background: #e6eee8;
@@ -373,43 +373,43 @@
 }
 
 .lumen-empty-icon svg {
-  width: 38px;
-  height: 38px;
-  stroke-width: 2.5;
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.25;
 }
 
 .lumen-empty-intro h2 {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   color: #273630;
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .lumen-empty-intro p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: #89918b;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .lumen-example-conversation {
   width: min(614px, 100%);
-  margin-top: 42px;
+  margin-top: 32px;
 }
 
 .lumen-example-question {
   display: flex;
   width: 100%;
-  min-height: 71px;
+  min-height: 60px;
   justify-content: flex-start;
-  padding: 14px 30px;
-  border-radius: 18px;
+  padding: 12px 24px;
+  border-radius: 16px;
   background: #eef2ee;
   color: #52635a;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.4;
   text-align: left;
   white-space: pre-line;
 }
@@ -422,19 +422,19 @@
 .lumen-example-answer {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-top: 28px;
-  padding-left: 8px;
+  gap: 12px;
+  margin-top: 22px;
+  padding-left: 6px;
   color: #52635a;
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .lumen-example-avatar {
   display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   place-items: center;
   border-radius: 50%;
   background: linear-gradient(135deg, #4f786c, #8ca89b);
@@ -442,14 +442,14 @@
 }
 
 .lumen-example-avatar svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .lumen-example-answer p {
   margin: 0 0 2px;
   color: #36443c;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .lumen-example-answer ul {
@@ -467,24 +467,33 @@
 
 .lumen-example-citation {
   display: inline-flex;
-  width: min(257px, 100%);
-  min-height: 31px;
+  max-width: min(320px, 100%);
+  min-height: 30px;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
-  padding: 0 14px;
+  margin-top: 8px;
+  padding: 5px 12px;
   border-radius: 9999px;
   background: #e6eee8;
   color: #4f786c;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.2;
+}
+
+.lumen-example-citation-text {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .lumen-example-citation svg {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
   stroke: currentColor;
 }
 
@@ -503,10 +512,14 @@
 }
 
 .lumen-composer {
-  min-height: 53px;
+  min-height: 112px;
   border: 1px solid #e1e4de;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
+}
+
+.lumen-composer:has(.lumen-composer-send:disabled) {
+  opacity: 1;
 }
 
 .lumen-composer:focus-within {
@@ -515,10 +528,11 @@
 }
 
 .lumen-composer-textarea {
-  min-height: 51px;
-  padding: 15px 58px 13px 29px;
+  min-height: 69px;
+  max-height: 192px;
+  padding: 16px 14px 8px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 20px;
   background: transparent;
   box-shadow: none;
   color: #36443c;
@@ -536,21 +550,30 @@
   opacity: 1;
 }
 
-.lumen-composer-attach {
-  bottom: 8px;
-  left: 8px;
+.lumen-composer-toolbar {
+  min-height: 36px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 10px;
 }
 
-.lumen-composer-attach > * {
+.lumen-composer-control {
+  height: 30px;
+  border-radius: 9999px;
+  color: #647068;
+  font-size: 13px;
+}
+
+.lumen-composer-toolbar [aria-label="Attach a document"] {
   width: 30px;
   height: 30px;
+  color: #647068;
 }
 
 .lumen-composer-send {
-  right: 8px;
-  bottom: 8px;
   width: 34px;
   height: 34px;
+  border-radius: 9999px;
   background: #4f786c;
   color: #fff;
 }
@@ -575,7 +598,7 @@
   border-radius: 18px;
   background: #eef2ee;
   color: #52635a;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -592,8 +615,8 @@
 }
 
 .lumen-assistant-avatar svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .lumen-assistant-message {
@@ -602,27 +625,27 @@
 
 @media (max-width: 767px) {
   .lumen-sidebar-header {
-    gap: 16px;
-    padding: 20px 22px 0;
+    gap: 14px;
+    padding: 18px 20px 0;
   }
 
   .lumen-sidebar-content {
-    padding: 26px 22px 12px;
+    padding: 22px 20px 10px;
   }
 
   .lumen-chat-header {
-    height: 64px;
-    padding-inline: 18px;
+    height: 60px;
+    padding-inline: 16px;
   }
 
   .lumen-chat-title {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .lumen-document-count {
-    height: 34px;
-    gap: 7px;
-    padding-inline: 12px;
+    height: 32px;
+    gap: 6px;
+    padding-inline: 10px;
     font-size: 12px;
   }
 
@@ -631,7 +654,7 @@
   }
 
   .lumen-empty-content {
-    padding-top: 28px;
+    padding-top: 24px;
     transform: none;
   }
 
@@ -640,31 +663,31 @@
   }
 
   .lumen-empty-intro h2 {
-    font-size: 25px;
+    font-size: 23px;
   }
 
   .lumen-empty-intro p {
-    font-size: 15px;
-  }
-
-  .lumen-example-conversation {
-    margin-top: 32px;
-  }
-
-  .lumen-example-question {
-    min-height: 64px;
-    padding: 12px 18px;
-    font-size: 15px;
-  }
-
-  .lumen-example-answer {
-    gap: 10px;
-    margin-top: 20px;
     font-size: 14px;
   }
 
+  .lumen-example-conversation {
+    margin-top: 26px;
+  }
+
+  .lumen-example-question {
+    min-height: 56px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .lumen-example-answer {
+    gap: 9px;
+    margin-top: 17px;
+    font-size: 13px;
+  }
+
   .lumen-example-answer p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .lumen-chat-controls {
@@ -674,8 +697,17 @@
   }
 
   .lumen-composer-textarea {
-    padding-left: 27px;
     font-size: 15px;
+  }
+
+  .lumen-composer-toolbar {
+    padding-inline: 8px;
+    padding-bottom: 8px;
+  }
+
+  .lumen-composer-control {
+    padding-inline: 6px;
+    font-size: 12px;
   }
 
   .lumen-message-list {
@@ -685,50 +717,50 @@
 
 @media (max-height: 820px) and (min-width: 768px) {
   .lumen-empty-content {
-    padding-top: 24px;
+    padding-top: 18px;
   }
 
   .lumen-empty-icon {
-    width: 58px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
   }
 
   .lumen-empty-icon svg {
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
   }
 
   .lumen-empty-intro h2 {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .lumen-empty-intro p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .lumen-example-conversation {
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
   .lumen-example-question {
-    min-height: 64px;
-    font-size: 15px;
+    min-height: 56px;
+    font-size: 14px;
   }
 
   .lumen-example-answer {
-    gap: 12px;
-    margin-top: 18px;
-    font-size: 14px;
-    line-height: 1.55;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .lumen-example-answer p {
-    margin-bottom: 4px;
-    font-size: 15px;
+    margin-bottom: 2px;
+    font-size: 14px;
   }
 
   .lumen-example-citation {
-    min-height: 28px;
-    margin-top: 10px;
+    min-height: 26px;
+    margin-top: 7px;
   }
 }

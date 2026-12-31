@@ -48,7 +48,9 @@ export function EmptyState({
                 </ul>
                 <span className="lumen-example-citation">
                   <FileText aria-hidden="true" />
-                  {exampleSource ?? "Product strategy.pdf"} · p. 4
+                  <span className="lumen-example-citation-text">
+                    {exampleSource ?? "Product strategy.pdf"} · p. 4
+                  </span>
                 </span>
               </div>
             </div>
